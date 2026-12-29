@@ -6,9 +6,10 @@ from dash import Dash, Input, Output, dcc, html
 
 from src.analytics.metrics import base_100, cumulative_performance, daily_returns, gap_vs_benchmark
 from src.config import BENCHMARK, INSTRUMENT_A, INSTRUMENT_B, TICKERS
-from src.data.provider import load_prices
+from src.data.provider import DataError, load_prices
 
 NAMES = {INSTRUMENT_A: "Airbus", INSTRUMENT_B: "Safran", BENCHMARK: "CAC 40"}
+TITLE = "MarketPulse : Airbus et Safran face au CAC 40"
 PERIODS = [1, 3, 6, 12]
 CARD_STYLE = {"display": "inline-block", "vertical-align": "top", "margin-right": "40px"}
 
@@ -57,12 +58,23 @@ def build_view(prices: pd.DataFrame, months: int, source: str) -> tuple:
 
 def create_app(load=load_prices, source: str = "Yahoo Finance") -> Dash:
     """Construit l'application. `load` peut être remplacé par un faux chargeur dans les tests."""
-    prices = load()
-
     app = Dash(__name__, title="MarketPulse")
+
+    try:
+        prices = load()
+    except DataError as error:
+        app.layout = html.Div(
+            [
+                html.H1(TITLE),
+                html.P(f"Données indisponibles : {error}"),
+                html.P("Vérifiez la connexion internet puis relancez l'application."),
+            ]
+        )
+        return app
+
     app.layout = html.Div(
         [
-            html.H1("MarketPulse : Airbus et Safran face au CAC 40"),
+            html.H1(TITLE),
             html.P(id="context"),
             dcc.RadioItems(
                 id="period",
