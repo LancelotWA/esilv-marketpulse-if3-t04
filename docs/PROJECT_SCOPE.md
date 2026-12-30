@@ -38,6 +38,8 @@ Disponibilité vérifiée le 28/12/2026 : 256 séances par série, du 29/12/2025
 - Prix retenu : clôture ajustée des divisions d'actions, sans les dividendes. Le CAC 40 suivi ici est un indice de prix, la comparaison est donc cohérente.
 - Limite : le gain réel d'un actionnaire est sous-estimé, car les dividendes ne sont pas comptés.
 - Dates : seules les dates communes aux trois séries sont gardées. Aucune valeur manquante n'est inventée.
+- Séance en cours : la dernière valeur est le prix du moment, pas encore la clôture.
+- Chargement : les données sont téléchargées au démarrage de l'application.
 
 ## 5. KPI et graphiques
 - Performance cumulée de chaque série, en %.
@@ -62,18 +64,18 @@ Disponibilité vérifiée le 28/12/2026 : 256 séances par série, du 29/12/2025
 ## 6. Backlog
 Les critères d'acceptation sont dans les [Issues](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/issues).
 
-| Issue | Développeur | Reviewer |
-|---|---|---|
-| #1 Cahier des charges | Lancelot | Clément |
-| #2 Socle et contrat entre modules | Lancelot | Chloé |
-| #3 Intégration continue | Chloé | Sofiane |
-| #4 Données | Clément | Lancelot |
-| #5 Calculs financiers | Chloé | Clément |
-| #6 Dashboard | Sofiane | Chloé |
-| #7 Données réelles et erreurs | Sofiane | Lancelot |
-| #8 README et script de lancement | Lancelot | Sofiane |
-| #9 Vérification sur un clone propre | Clément | Chloé |
-| #10 Version de remise | Lancelot | Clément |
+| Issue | Développeur | Reviewer | Suivi |
+|---|---|---|---|
+| #1 Cahier des charges | Lancelot | Clément | PR [#11](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/11) |
+| #2 Socle et contrat entre modules | Lancelot | Chloé | PR [#12](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/12) |
+| #3 Intégration continue | Chloé | Sofiane | PR [#14](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/14) |
+| #4 Données | Clément | Lancelot | PR [#13](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/13) |
+| #5 Calculs financiers | Chloé | Clément | PR [#15](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/15) |
+| #6 Dashboard | Sofiane | Chloé | PR [#16](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/16) |
+| #7 Données réelles et erreurs | Sofiane | Lancelot | PR [#18](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/18) |
+| #8 README et script de lancement | Lancelot | Sofiane | PR [#17](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/17) |
+| #9 Vérification sur un clone propre | Clément | Chloé | [Issue #9](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/issues/9) |
+| #10 Version de remise | Lancelot | Clément | [Issue #10](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/issues/10) |
 
 ## 7. Lancement et tests
 Architecture :
@@ -81,13 +83,16 @@ Architecture :
 - `src/analytics` : calculs financiers
 - `src/app` : dashboard Dash
 - `tests` : tests avec données synthétiques
-- `scripts` : lancement de l'application
+- `scripts` : lancement de l'application et création des données de test
 
 Python 3.12, dans un environnement virtuel.
 
 - Installation : `pip install -r requirements.txt`
-- Application : `bash scripts/run.sh`
+- Application : `bash scripts/run.sh` sous Linux, `python -m src.app.dashboard` sous Windows
 - Tests : `pytest -q`
+- Qualité : `ruff check .` et `ruff format --check .`
+
+Les étapes détaillées sont dans le [README](../README.md).
 
 ## 8. Risques et exclusions
 - Yahoo Finance peut être indisponible ou limiter les requêtes : l'application affiche alors une erreur claire.
