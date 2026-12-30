@@ -29,7 +29,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Sous Ubuntu ou Debian, si la création de l'environnement échoue : `sudo apt install python3.12-venv`.
+Sous Ubuntu ou Debian, si la création de l'environnement échoue, lancer `sudo apt update` puis `sudo apt install python3.12-venv`, et recréer l'environnement.
 
 ### Windows (PowerShell)
 
