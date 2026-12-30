@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/actions/workflows/ci.yml)
 
-Projet final ESILV A4, groupe IF3, équipe 04.
+Projet final ESILV A4, groupe IF3, équipe 04. Version de remise : [v1.0.0](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/releases).
 
 Sur un an, valait-il mieux investir dans l'avionneur ou dans le motoriste, et ont-ils battu le CAC 40 ? MarketPulse télécharge les cours des trois séries, les met sur les mêmes dates et les compare dans un dashboard.
 
@@ -124,3 +124,12 @@ docs/               cahier des charges
 | Sofiane Ben Taleb | [gamween](https://github.com/gamween) | Dashboard Dash |
 
 Chaque tâche suit le même chemin : une [Issue](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/issues), une branche, une [Pull Request](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pulls?q=is%3Apr), la revue d'un autre membre, puis la fusion dans `main`.
+
+### Contributions
+
+| Membre | Développement | Revues |
+|---|---|---|
+| Lancelot | [#11](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/11) cahier des charges, [#12](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/12) socle, [#17](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/17) README et lancement | [#13](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/13#pullrequestreview-6543516573) données, [#18](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/18#pullrequestreview-6559853453) données réelles et erreurs |
+| Clément | [#13](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/13) données | [#11](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/11#pullrequestreview-6543226292) cahier des charges, [#15](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/15#pullrequestreview-6548375427) calculs |
+| Chloé | [#14](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/14) intégration continue, [#15](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/15) calculs | [#12](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/12#pullrequestreview-6542243983) socle, [#16](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/16#pullrequestreview-6559150945) dashboard |
+| Sofiane | [#16](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/16) dashboard, [#18](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/18) données réelles et erreurs | [#14](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/14#pullrequestreview-6550982322) intégration continue, [#17](https://github.com/LancelotWA/esilv-marketpulse-if3-t04/pull/17#pullrequestreview-6559731476) README et lancement |
