@@ -3,6 +3,7 @@
 import pandas as pd
 
 from src.app.dashboard import build_view, create_app, select_period
+from src.data import provider
 
 SOURCE = "données de test"
 
@@ -53,3 +54,14 @@ def test_source_period_and_frequency_are_shown():
     assert SOURCE in context
     assert "Période" in context
     assert "quotidienne" in context
+
+
+def test_network_failure_shows_a_message(monkeypatch):
+    def no_network(ticker):
+        raise ConnectionError("pas de réseau")
+
+    monkeypatch.setattr(provider.yf, "Ticker", no_network)
+    page = str(create_app().layout)
+    assert "Données indisponibles" in page
+    assert "Yahoo Finance ne répond pas" in page
+    assert "Graph" not in page
