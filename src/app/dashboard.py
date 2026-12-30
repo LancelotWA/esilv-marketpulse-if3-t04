@@ -11,7 +11,7 @@ from src.data.provider import DataError, load_prices
 NAMES = {INSTRUMENT_A: "Airbus", INSTRUMENT_B: "Safran", BENCHMARK: "CAC 40"}
 TITLE = "MarketPulse : Airbus et Safran face au CAC 40"
 PERIODS = [1, 3, 6, 12]
-CARD_STYLE = {"display": "inline-block", "vertical-align": "top", "margin-right": "40px"}
+CARD_STYLE = {"display": "inline-block", "verticalAlign": "top", "marginRight": "40px"}
 
 
 def select_period(prices: pd.DataFrame, months: int) -> pd.DataFrame:
